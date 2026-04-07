@@ -201,6 +201,16 @@ void ignition_can_hook(CANPacket_t *msg) {
       ignition_can_cnt = 0U;
     }
 
+    // Tesla Pre-AP exception: DI_torque2 (0x118) at 100Hz indicates car is on.
+    // Check gear field — any valid gear (not 0/invalid) means ignition is on.
+    // DI_gear is at bits [7:4] of byte 1.
+    if ((msg->addr == 0x118U) && (len >= 6)) {
+      int gear = (msg->data[1] >> 4) & 0x07;
+      // 0=INVALID, 1=P, 2=R, 3=N, 4=D, 7=SNA
+      ignition_can = (gear >= 1) && (gear <= 4);
+      ignition_can_cnt = 0U;
+    }
+
   }
 }
 
