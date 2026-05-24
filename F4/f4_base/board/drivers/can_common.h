@@ -208,6 +208,14 @@ void ignition_can_hook(CANPacket_t *msg) {
       ignition_can_cnt = 0U;
     }
 
+    // Tesla pre-AP (Model S 2012-2014): DI_state (0x368) sent at 10 Hz when powered.
+    // The Drive Inverter only broadcasts when the 12V system is awake; absence of
+    // this message for >2s causes main.c to clear ignition_can via ignition_can_cnt.
+    if ((addr == 0x368) && (len == 8)) {
+      ignition_can = true;
+      ignition_can_cnt = 0U;
+    }
+
   }
 }
 
