@@ -1,0 +1,6 @@
+{
+  "auto_compile": true,
+  "build_dir": "/data/panda_f4_build",
+  "output_dir": "/data/panda_f4_out",
+  "safety_modes": ["defaults", "elm327", "tesla", "tesla_legacy", "tesla_preap"]
+}
