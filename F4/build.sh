@@ -54,7 +54,7 @@ done
 
 # ── Step 3: apply compatibility patches ──────────────────────────────────────
 echo "[3] Applying patches..."
-for patch in patch_can_h patch_can_common patch_main_c patch_main_comms patch_board patch_sign; do
+for patch in patch_can_h patch_can_common patch_main_c patch_main_comms patch_board patch_sign patch_version_hashes patch_ignition_tick; do
     python3 "$PATCHES/${patch}.py" "$BUILD_DIR"
 done
 # safety.h slim needs PYTHONPATH to find opendbc
